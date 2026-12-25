@@ -93,6 +93,11 @@ const StoryAndStats = () => {
                   <span> · {job.location}</span>
                 </p>
                 <p className="job-text">{job.description}</p>
+                <ul className="job-points">
+                  {job.achievements?.map((achievement) => (
+                    <li key={achievement}>{achievement}</li>
+                  ))}
+                </ul>
               </li>
             ))}
           </ol>

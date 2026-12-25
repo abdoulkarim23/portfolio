@@ -89,7 +89,7 @@ export const copy = {
         href: "#projects",
         label: "Projets",
         index: "02",
-        preview: "NCORE AI, recherche NATO, Planquia.",
+        preview: "NCORE AI, recherche NATO, Planquia, Sillage.",
       },
       {
         href: "#experience",
@@ -140,12 +140,12 @@ export const copy = {
       heading: "Des systèmes GenAI qui tiennent en production",
       paragraphs: [
         "Ingénieur IA/ML, je construis des systèmes GenAI de production — RAG, recherche sémantique et serving de LLMs — avec une ownership de bout en bout : préparation des données, modélisation, évaluation et optimisation de latence.",
-        "Mon terrain de jeu distinctif : le déploiement on-premise et air-gapped, sans dépendance cloud. J'ai conçu et industrialisé ces stacks en environnement défense — chez HENSOLDT (Allemagne) et à l'État-major des armées (CIMD) — sur infrastructure contrainte (vLLM, FAISS, NVIDIA DGX).",
+        "Mon terrain de jeu distinctif : le déploiement on-premise et air-gapped, sans dépendance cloud. J'ai construit ces stacks en environnement défense — chez HENSOLDT (Allemagne) et à l'État-major des armées (CIMD) — sur infrastructure contrainte (vLLM, FAISS, NVIDIA DGX).",
         "En parallèle, je suis co-fondateur & CTO de Conjectura. J'y développe Planquia, un SaaS qui transforme des plans PDF de construction en devis structurés via un pipeline multimodal (OCR, vision, raisonnement LLM).",
       ],
       highlights: [
-        { label: "Hit@1 NCORE AI", value: "+12 pts" },
-        { label: "Latence / document", value: "~22s" },
+        { label: "Top 5 NCORE AI", value: "48 %" },
+        { label: "Latence / document", value: "37 s" },
         { label: "Déploiement", value: "Air-gapped" },
         { label: "Langues parlées", value: "4" },
       ],
@@ -163,12 +163,13 @@ export const copy = {
           location: "Fürstenfeldbruck, Allemagne",
           current: false,
           description:
-            "Conception et déploiement de NCORE AI, un système RAG de bout en bout pour l'identification des codes NATO Item Name à partir de PDFs techniques — en environnement air-gapped, sans cloud.",
+            "Conception et évaluation de NCORE AI, un assistant local qui lit un PDF technique et propose au codificateur cinq codes de nom d'article OTAN. En environnement restreint, sans LLM cloud.",
           achievements: [
-            "Déploiement sur NVIDIA DGX Spark avec vLLM, optimisé pour une infrastructure contrainte (GPU / unified memory, CPU offloading, quantization NVFP4).",
-            "Pipeline de retrieval hybride : FAISS + BM25 + Reciprocal Rank Fusion, reranking cross-encoder BGE, génération Mistral-Small-4.",
-            "Ingestion PDF multimodale (vision) et garde-fou de traduction pour un corpus technique multilingual.",
-            "Harness d'évaluation : Hit@1 porté de 19 % à 31 %, latence ramenée à ~22 s par document.",
+            "Mistral-Small-4 servi en local avec vLLM sur une NVIDIA DGX Spark partagée (quantization NVFP4, CPU offloading).",
+            "Recherche hybride sur plus de 55 000 enregistrements : FAISS + BM25 + Reciprocal Rank Fusion, reranking BGE, décision finale Mistral.",
+            "Ingestion PDF multimodale (vision) et garde-fou de traduction pour un corpus technique multilingue.",
+            "Banc d'évaluation sur 52 PDF validés par un expert : bon code parmi les 5 propositions à 48,1 %, 37 s par document.",
+            "Inférence rendue déterministe (14 documents instables sur 52, puis 0) et bug de schéma silencieux corrigé (Hit@50 : 55,8 % → 69,2 %).",
           ],
           stack: [
             "vLLM",
@@ -238,7 +239,7 @@ export const copy = {
       eyebrow: "02  //  Réalisations",
       heading: "Projets sélectionnés",
       intro:
-        "RAG de production, serving on-premise et produit SaaS — les systèmes que j'ai réellement déployés.",
+        "De la recherche IA en environnement défense, un SaaS et une application personnelle : les systèmes que j'ai construits.",
       items: [
         {
           id: "proj-ncore",
@@ -248,15 +249,18 @@ export const copy = {
           featured: true,
           confidential: true,
           summary:
-            "Système RAG de production pour identifier les codes NATO Item Name à partir de documentations techniques PDF — déployé on-premise sur NVIDIA DGX Spark, en air-gapped.",
+            "Assistant local de codification OTAN. Il lit un PDF technique, parfois scanné ou en allemand, et propose cinq codes de nom d'article que l'expert valide. Version candidate à la production sur NVIDIA DGX Spark, sans LLM cloud.",
           bullets: [
-            "Retrieval hybride FAISS + BM25 + RRF, reranking BGE, Mistral-Small-4 via vLLM",
-            "Ingestion PDF multimodale (vision) et garde-fou de traduction",
-            "Évaluation : Hit@1 19 % → 31 %, ~22 s / document",
+            "Recherche parmi plus de 55 000 enregistrements : FAISS + BM25 + RRF, reranking BGE, Mistral-Small-4 via vLLM",
+            "Sur 52 PDF de référence : bon code parmi les 300 candidats à 82,7 %, parmi les 5 propositions finales à 48,1 %",
+            "Non-déterminisme remonté jusqu'au serving GPU : 14 documents instables sur 52, puis 0",
+            "Bug de schéma silencieux corrigé : Hit@50 du reranker de 55,8 % à 69,2 %, plus que plusieurs essais de modèles et de prompts",
+            "J'ai construit l'application, l'architecture de recherche, le banc d'évaluation et la documentation",
           ],
           metrics: [
-            { label: "Hit@1", value: "19% → 31%" },
-            { label: "Latence", value: "~22s / doc" },
+            { label: "Top 5", value: "48,1 %" },
+            { label: "Top 300", value: "82,7 %" },
+            { label: "Latence", value: "37 s / PDF" },
           ],
           tags: [
             "RAG",
@@ -301,10 +305,30 @@ export const copy = {
           ],
           tags: ["SaaS", "OCR", "Vision", "LLM", "FastAPI", "Next.js", "PostgreSQL"],
         },
+        {
+          id: "proj-sillage",
+          title: "Sillage",
+          subtitle: "Projet personnel",
+          year: "2026",
+          featured: false,
+          confidential: false,
+          url: "https://abdoulkarim23.github.io/sillage/",
+          linkLabel: "Essayer Sillage",
+          summary:
+            "Une application d'organisation : un deuxième cerveau et un planning qui suit votre énergie, pas l'horloge. L'IA tourne sur votre machine et rien ne part dans le cloud.",
+          bullets: [
+            "La journée dessinée comme une rivière : sa largeur est votre énergie, chaque tâche un galet selon sa charge mentale",
+            "Un imprévu recompose la journée, et l'application explique ses choix",
+            "IA locale avec Ollama : elle propose des projets et des tâches, rien n'est appliqué sans validation",
+            "Espace chiffré dans le navigateur (AES-GCM, clé dérivée du mot de passe)",
+            "Utilisable depuis le téléphone via Tailscale, le Mac servant l'application et l'IA",
+          ],
+          tags: ["IA locale", "Ollama", "React", "AES-GCM", "Node.js", "Tailscale"],
+        },
       ],
     },
     skills: {
-      eyebrow: "04  Stack",
+      eyebrow: "Stack",
       heading: "Compétences techniques",
       intro:
         "Une stack pensée pour le GenAI de production — y compris le serving local, air-gapped, sur hardware contraint.",
@@ -451,7 +475,7 @@ export const copy = {
       definition:
         "Système GenAI qui tourne vraiment : données, retrieval, évaluation, latence, et un déploiement qui ne dépend pas d'un cloud quand le contexte l'interdit.",
       citation:
-        "Hit@1 porté de 19 % à 31 % sur des PDF techniques, en air-gapped, à ~22 s par document.",
+        "Sur NCORE AI, 14 documents sur 52 changeaient de classement d'une exécution à l'autre. À la fin du stage : zéro.",
       outcomesLabel: "Effets",
       outcomes: ["Performance", "Scalabilité", "Clarté", "On-premise"],
     },
@@ -461,10 +485,10 @@ export const copy = {
       lede: "Trois terrains. La même exigence : mesurer, déployer, laisser quelque chose d'utilisable.",
     },
     stats: [
-      { id: "hit", value: 12, prefix: "+", suffix: " pts", label: "Hit@1, NCORE AI" },
-      { id: "latency", value: 22, prefix: "~", suffix: " s", label: "par document" },
+      { id: "hit", value: 48, prefix: "", suffix: " %", label: "bon code dans le top 5, NCORE AI" },
+      { id: "corpus", value: 55, prefix: "", suffix: " 000+", label: "enregistrements fouillés" },
+      { id: "systems", value: 4, prefix: "", suffix: "", label: "systèmes construits" },
       { id: "langs", value: 4, prefix: "", suffix: "", label: "langues de travail" },
-      { id: "systems", value: 3, prefix: "", suffix: "", label: "systèmes construits" },
     ],
     ethos: {
       eyebrow: "04  //  Principes",
@@ -473,7 +497,7 @@ export const copy = {
         {
           index: "01",
           title: "Mesurer",
-          text: "Un système n'est pas fini sans chiffre. Hit@1, latence, cas d'échec : l'évaluation fait partie du produit.",
+          text: "Un système n'est pas fini sans chiffre. Hit@5, latence, cas d'échec : l'évaluation fait partie du produit.",
         },
         {
           index: "02",
@@ -506,7 +530,7 @@ export const copy = {
         },
         {
           q: "Peut-on voir le code des projets défense ?",
-          a: "Non. NCORE AI (HENSOLDT) et la recherche NATO (CIMD) sont confidentiels. Planquia est public : planquia.com.",
+          a: "Non. NCORE AI (HENSOLDT) et la recherche NATO (CIMD) sont confidentiels. Planquia se découvre sur planquia.com, et Sillage est ouvert sur GitHub.",
         },
         {
           q: "Comment vous écrire ?",
@@ -592,7 +616,7 @@ export const copy = {
         href: "#projects",
         label: "Projects",
         index: "02",
-        preview: "NCORE AI, NATO search, Planquia.",
+        preview: "NCORE AI, NATO search, Planquia, Sillage.",
       },
       {
         href: "#experience",
@@ -643,12 +667,12 @@ export const copy = {
       heading: "GenAI systems that hold up in production",
       paragraphs: [
         "As an AI/ML engineer, I build production GenAI systems — RAG, semantic search, and LLM serving — with end-to-end ownership: data prep, modeling, evaluation, and latency tuning.",
-        "My distinctive ground: on-premise and air-gapped deployment, with no cloud dependency. I have designed and industrialised these stacks in defence settings — at HENSOLDT (Germany) and the French Armed Forces General Staff (CIMD) — on constrained infrastructure (vLLM, FAISS, NVIDIA DGX).",
+        "My distinctive ground: on-premise and air-gapped deployment, with no cloud dependency. I have built these stacks in defence settings — at HENSOLDT (Germany) and the French Armed Forces General Staff (CIMD) — on constrained infrastructure (vLLM, FAISS, NVIDIA DGX).",
         "In parallel I am co-founder & CTO of Conjectura. I am building Planquia, a SaaS that turns construction PDF plans into structured quotations through a multimodal pipeline (OCR, vision, LLM reasoning).",
       ],
       highlights: [
-        { label: "NCORE AI Hit@1", value: "+12 pts" },
-        { label: "Latency / document", value: "~22s" },
+        { label: "NCORE AI top 5", value: "48%" },
+        { label: "Latency / document", value: "37 s" },
         { label: "Deployment", value: "Air-gapped" },
         { label: "Languages spoken", value: "4" },
       ],
@@ -666,12 +690,13 @@ export const copy = {
           location: "Fürstenfeldbruck, Germany",
           current: false,
           description:
-            "Designed and deployed NCORE AI, an end-to-end RAG system for NATO Item Name Code identification from technical PDFs — in an air-gapped environment, with no cloud.",
+            "Designed and evaluated NCORE AI, a local assistant that reads a technical PDF and offers the codifier five NATO Item Name Codes. Restricted environment, no cloud LLM.",
           achievements: [
-            "Deployed on NVIDIA DGX Spark with vLLM, tuned for constrained infrastructure (GPU / unified memory, CPU offloading, NVFP4 quantization).",
-            "Hybrid retrieval pipeline: FAISS + BM25 + Reciprocal Rank Fusion, BGE cross-encoder reranking, Mistral-Small-4 generation.",
+            "Mistral-Small-4 served locally with vLLM on a shared NVIDIA DGX Spark (NVFP4 quantization, CPU offloading).",
+            "Hybrid retrieval over more than 55,000 records: FAISS + BM25 + Reciprocal Rank Fusion, BGE reranking, Mistral final decision.",
             "Multimodal vision-based PDF ingestion and a translation guard for a multilingual technical corpus.",
-            "Evaluation harness: Hit@1 raised from 19% to 31%, latency brought down to ~22 s per document.",
+            "Evaluation harness on 52 expert-validated PDFs: right code among the 5 suggestions 48.1% of the time, 37 s per document.",
+            "Made inference deterministic (14 unstable documents out of 52, then 0) and fixed a silent schema bug (Hit@50: 55.8% → 69.2%).",
           ],
           stack: [
             "vLLM",
@@ -741,7 +766,7 @@ export const copy = {
       eyebrow: "02  //  Work",
       heading: "Selected projects",
       intro:
-        "Production RAG, on-premise serving, and a SaaS product — systems I have actually shipped.",
+        "AI retrieval in defence settings, a SaaS product and a personal app: systems I have built.",
       items: [
         {
           id: "proj-ncore",
@@ -751,15 +776,18 @@ export const copy = {
           featured: true,
           confidential: true,
           summary:
-            "Production RAG system to identify NATO Item Name Codes from technical PDF documentation — deployed on-premise on NVIDIA DGX Spark, air-gapped.",
+            "Local NATO codification assistant. It reads a technical PDF, sometimes scanned or in German, and offers five Item Name Codes for the expert to validate. Production candidate on NVIDIA DGX Spark, with no cloud LLM.",
           bullets: [
-            "Hybrid retrieval FAISS + BM25 + RRF, BGE reranking, Mistral-Small-4 via vLLM",
-            "Multimodal PDF ingestion (vision) and a translation guard",
-            "Evaluation: Hit@1 19% → 31%, ~22 s / document",
+            "Search across more than 55,000 records: FAISS + BM25 + RRF, BGE reranking, Mistral-Small-4 via vLLM",
+            "On 52 reference PDFs: right code among the 300 candidates 82.7% of the time, among the final 5 48.1%",
+            "Traced non-determinism down to GPU serving: 14 unstable documents out of 52, then 0",
+            "Fixed a silent schema bug: reranker Hit@50 from 55.8% to 69.2%, more than several model and prompt experiments gave",
+            "I built the application, the retrieval architecture, the evaluation harness and the documentation",
           ],
           metrics: [
-            { label: "Hit@1", value: "19% → 31%" },
-            { label: "Latency", value: "~22s / doc" },
+            { label: "Top 5", value: "48.1%" },
+            { label: "Top 300", value: "82.7%" },
+            { label: "Latency", value: "37 s / PDF" },
           ],
           tags: [
             "RAG",
@@ -804,10 +832,30 @@ export const copy = {
           ],
           tags: ["SaaS", "OCR", "Vision", "LLM", "FastAPI", "Next.js", "PostgreSQL"],
         },
+        {
+          id: "proj-sillage",
+          title: "Sillage",
+          subtitle: "Personal project",
+          year: "2026",
+          featured: false,
+          confidential: false,
+          url: "https://abdoulkarim23.github.io/sillage/",
+          linkLabel: "Try Sillage (in French)",
+          summary:
+            "An organisation app: a second brain and a planner that follows your energy, not the clock. The AI runs on your own machine and nothing goes to the cloud.",
+          bullets: [
+            "The day drawn as a river: its width is your energy, each task a pebble sized by mental load",
+            "An interruption reshapes the day, and the app explains its choices",
+            "Local AI with Ollama: it suggests projects and tasks, nothing is applied without approval",
+            "Workspace encrypted in the browser (AES-GCM, key derived from the password)",
+            "Usable from a phone over Tailscale, with the Mac serving the app and the AI",
+          ],
+          tags: ["Local AI", "Ollama", "React", "AES-GCM", "Node.js", "Tailscale"],
+        },
       ],
     },
     skills: {
-      eyebrow: "04  Stack",
+      eyebrow: "Stack",
       heading: "Technical skills",
       intro:
         "A stack built for production GenAI — including local, air-gapped serving on constrained hardware.",
@@ -954,7 +1002,7 @@ export const copy = {
       definition:
         "A GenAI system that actually runs: data, retrieval, evaluation, latency, and a deployment that does not depend on a cloud when the context forbids it.",
       citation:
-        "Hit@1 raised from 19% to 31% on technical PDFs, air-gapped, at ~22 s per document.",
+        "On NCORE AI, 14 documents out of 52 changed ranking from one run to the next. By the end of the internship: none.",
       outcomesLabel: "Outcomes",
       outcomes: ["Performance", "Scalability", "Clarity", "On-premise"],
     },
@@ -964,10 +1012,10 @@ export const copy = {
       lede: "Three grounds. The same demand: measure, deploy, leave something people can use.",
     },
     stats: [
-      { id: "hit", value: 12, prefix: "+", suffix: " pts", label: "Hit@1, NCORE AI" },
-      { id: "latency", value: 22, prefix: "~", suffix: " s", label: "per document" },
+      { id: "hit", value: 48, prefix: "", suffix: "%", label: "right code in the top 5, NCORE AI" },
+      { id: "corpus", value: 55, prefix: "", suffix: ",000+", label: "records searched" },
+      { id: "systems", value: 4, prefix: "", suffix: "", label: "systems built" },
       { id: "langs", value: 4, prefix: "", suffix: "", label: "working languages" },
-      { id: "systems", value: 3, prefix: "", suffix: "", label: "systems built" },
     ],
     ethos: {
       eyebrow: "04  //  Principles",
@@ -976,7 +1024,7 @@ export const copy = {
         {
           index: "01",
           title: "Measure",
-          text: "A system is not finished without a number. Hit@1, latency, failure cases: evaluation is part of the product.",
+          text: "A system is not finished without a number. Hit@5, latency, failure cases: evaluation is part of the product.",
         },
         {
           index: "02",
@@ -1009,7 +1057,7 @@ export const copy = {
         },
         {
           q: "Can I see the defence project code?",
-          a: "No. NCORE AI (HENSOLDT) and the NATO search (CIMD) are confidential. Planquia is public: planquia.com.",
+          a: "No. NCORE AI (HENSOLDT) and the NATO search (CIMD) are confidential. You can see Planquia at planquia.com, and Sillage is open on GitHub.",
         },
         {
           q: "How do I write to you?",

@@ -5,6 +5,7 @@ import MarqueeLogos from "./MarqueeLogos";
 import EditorialDefinition from "./EditorialDefinition";
 import ProjectsShowcase from "./ProjectsShowcase";
 import StoryAndStats from "./StoryAndStats";
+import Skills from "./Skills";
 import EthosGrid from "./EthosGrid";
 import FaqAccordion from "./FaqAccordion";
 import Contact from "./Contact";
@@ -44,6 +45,7 @@ const Portfolio = () => {
         <EditorialDefinition />
         <ProjectsShowcase />
         <StoryAndStats />
+        <Skills />
         <EthosGrid />
         <FaqAccordion />
         <Contact />

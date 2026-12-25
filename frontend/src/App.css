@@ -507,6 +507,23 @@ html { scroll-behavior: smooth; }
 .job-company { margin-top: 0.25rem; color: #f4f4f5; }
 .job-company span { color: #a1a1aa; }
 .job-text { margin-top: 0.7rem; color: #a1a1aa; line-height: 1.6; }
+.job-points { list-style: none; margin: 0.9rem 0 0; padding: 0; color: #d4d4d8; font-size: 0.95rem; line-height: 1.6; }
+.job-points li { position: relative; padding-left: 1.1rem; }
+.job-points li + li { margin-top: 0.4rem; }
+.job-points li::before { content: "–"; position: absolute; left: 0; color: #b4f000; }
+.skill-list { margin: 0; }
+.skill-row {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 0.4rem 1.5rem;
+  padding: 1.2rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.skill-row dt { color: #f4f4f5; font-weight: 600; }
+.skill-row dd { margin: 0; color: #a1a1aa; line-height: 1.7; }
+.skill-row ul { list-style: none; margin: 0; padding: 0; }
+.skill-row li { color: #f4f4f5; }
+.skill-row li span { color: #a1a1aa; }
 .edu-block { margin-top: 2.5rem; }
 .edu-list { list-style: none; margin: 1rem 0 0; padding: 0; }
 .edu-list li {
@@ -659,6 +676,7 @@ section[id] { scroll-margin-top: 5.5rem; }
   .stats,
   .ethos-grid { grid-template-columns: 1fr; }
   .story-sticky { position: static; }
+  .skill-row { grid-template-columns: 1fr; }
   .edu-list li {
     grid-template-columns: 1fr;
     grid-template-areas: "period" "school" "degree";

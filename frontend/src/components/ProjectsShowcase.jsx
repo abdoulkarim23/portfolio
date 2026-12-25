@@ -141,7 +141,7 @@ const ProjectsShowcase = () => {
                 rel="noopener noreferrer"
                 data-cursor="view"
               >
-                {t.ui.visitPlanquia}
+                {active.linkLabel ?? t.ui.visitPlanquia}
               </a>
             ) : null}
           </aside>
